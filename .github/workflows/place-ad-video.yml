@@ -1,5 +1,5 @@
-name: place-ad-video
-on:
+name: Place ad video
+"on":
   workflow_dispatch:
     inputs:
       source:
@@ -14,20 +14,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Download the film
+        env:
+          SOURCE: ${{ github.event.inputs.source }}
         run: |
           mkdir -p media
-          curl -fL --retry 3 -o media/idrisov-group-ad-25s.mp4 "${{ github.event.inputs.source }}"
-          size=$(stat -c%s media/idrisov-group-ad-25s.mp4)
-          test "$size" -gt 1000000
+          curl -fL --retry 3 -o media/idrisov-group-ad-25s.mp4 "$SOURCE"
+          test "$(stat -c%s media/idrisov-group-ad-25s.mp4)" -gt 1000000
       - name: Commit the film
         run: |
           git config user.name "idrisov-group"
           git config user.email "byttime@gmail.com"
           git add media/idrisov-group-ad-25s.mp4
-          git commit -m "$(cat <<'MSG'
-Ролик лежит рядом со страницей.
-
-Файл на 25 секунд отдаётся с того же сайта, что и главная.
-MSG
-)"
+          git commit -m "Ролик лежит рядом со страницей."
           git push origin HEAD:main
