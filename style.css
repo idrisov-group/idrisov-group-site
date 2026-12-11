@@ -5,9 +5,97 @@
 .top.wrap{width:100%;padding-inline:max(4.5vw,calc((100% - 1440px)/2));background:var(--emerald);color:var(--header-gold);border-bottom:0}
 .top .brand,.top-call,.top nav a{color:var(--header-gold)}
 .top a:focus-visible{outline-color:var(--header-gold)}
-.top .brand strong{font-size:.78rem;letter-spacing:.13em}
+
 .brand .mark{display:block;width:clamp(106px,13vw,180px);height:clamp(48px,5.5vw,76px);flex:none;color:transparent;font-size:0;background:transparent url("pencil-logo.png") center / contain no-repeat}
 .foot .mark{width:118px;height:53px;background-color:var(--emerald);border-radius:4px}
 @media(max-width:1050px){.top nav{gap:.45rem 1rem}}
 @media(max-width:850px){.top.wrap{gap:.75rem 1rem;padding-block:.85rem 1rem}}
-@media(max-width:430px){.top .brand{gap:.35rem}.top .brand strong{font-size:.64rem}.top .top-call{font-size:.74rem}.top nav a{font-size:.82rem}}
+@media(max-width:430px){.top .brand{gap:.35rem}.top .top-call{font-size:.74rem}.top nav a{font-size:.82rem}}
+
+.portfolio-heading { padding-block: 4rem 1.5rem; }
+.portfolio-section { margin-block: 2rem 4rem; }
+.album-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1.25rem; align-items: start; }
+.album { overflow: hidden; border: 1px solid #d9c8b3; border-radius: 1rem; background: #fffaf2; }
+.album > div { padding: 1.15rem; }
+.album h3 { margin-top: 0; }
+.album-cover { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.album summary { cursor: pointer; font-weight: 700; }
+.album-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; margin-top: .8rem; }
+.album-photos img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .3rem; }
+
+@font-face {
+  font-family: "Ruslan Display";
+  src: url("fonts/ruslan-display.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --paper: #f4ecdb;
+  --ink: #2c2118;
+  --muted: #594735;
+  --line: #cbb394;
+  --olive: #07533f;
+  --emerald: #073e31;
+  --header-gold: #f5d78a;
+  --cream: #fff6df;
+  --carved-gold: #c99e58;
+}
+
+body { background: radial-gradient(ellipse at 20% 0%, #fff9e9, transparent 54rem), var(--paper); }
+.top.wrap {
+  position: relative;
+  background-color: var(--emerald);
+  background-image:
+    repeating-radial-gradient(ellipse 480px 135px at 96% -25%, transparent 0 9%, #70a38425 10% 11%, #07322640 12% 13%, #177b574a 14% 15%, transparent 17% 21%),
+    linear-gradient(105deg, #062e25, #07533f 57%, #073d2e);
+  border-block: 3px double var(--carved-gold);
+}
+.brand .wordmark {
+  font: 400 clamp(1.55rem, 2.2vw, 2.7rem)/.95 "Ruslan Display", Georgia, serif;
+  letter-spacing: .015em;
+}
+.top .brand .wordmark {
+  color: var(--header-gold);
+  text-shadow: 0 2px 1px #251c0c;
+}
+@supports (background-clip: text) {
+  .top .brand .wordmark {
+    background: repeating-linear-gradient(163deg, #fff1bf 0 3px, #e7bb63 3px 5px, #ffe4a0 5px 11px);
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 1px 0 #31210d);
+  }
+}
+.top nav a[aria-current=page] { text-decoration-thickness: 2px; }
+.foot .wordmark { color: #07533f; }
+h1 { color: #0d4b39; letter-spacing: -.055em; }
+h2,h3 { color: #174c3b; }
+.button { border: 1px solid #d6b773; border-radius: .25rem; }
+.button:hover { background: #073c2e; }
+.hero figure, .album { border: 3px double var(--carved-gold); border-radius: .45rem; }
+.hero figure { overflow: hidden; }
+.invite {
+  border-block: 3px double var(--carved-gold);
+  background: linear-gradient(105deg,#e6d2ad,#f1e3c7);
+}
+.portfolio-heading { border-bottom: 3px double var(--carved-gold); }
+.portfolio-heading h1 { max-width: 23ch; font-family: "Ruslan Display", Georgia, serif; font-size: clamp(2.2rem, 5vw, 4.7rem); letter-spacing: 0; }
+.portfolio-heading .lead { max-width: 65ch; }
+.album { background: #fff9ec; }
+.album > div { padding: 1.35rem; }
+.album h3 { font: 400 1.6rem/1.15 Georgia, serif; margin-bottom: .5rem; }
+.project-photos { gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.project-photos img { aspect-ratio: 4/3; }
+.route-links, .article-points { max-width: 52rem; padding-left: 1.4rem; }
+.route-links li, .article-points li { margin-block: .6rem; }
+.route-links a { color: #07533f; font-weight: 700; }
+.prose { max-width: 70ch; font-size: 1.1rem; }
+@media (min-width: 851px) {
+  .top nav { gap: .45rem 1.05rem; }
+}
+@media (max-width: 430px) {
+  .top .brand .wordmark { font-size: 1.4rem; }
+  .portfolio-heading { padding-block: 2.5rem 1rem; }
+  .project-photos { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
