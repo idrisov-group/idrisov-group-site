@@ -1,0 +1,33 @@
+name: place-ad-video
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Direct URL of the mp4
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  place:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the film
+        run: |
+          mkdir -p media
+          curl -fL --retry 3 -o media/idrisov-group-ad-25s.mp4 "${{ github.event.inputs.source }}"
+          size=$(stat -c%s media/idrisov-group-ad-25s.mp4)
+          test "$size" -gt 1000000
+      - name: Commit the film
+        run: |
+          git config user.name "idrisov-group"
+          git config user.email "byttime@gmail.com"
+          git add media/idrisov-group-ad-25s.mp4
+          git commit -m "$(cat <<'MSG'
+Ролик лежит рядом со страницей.
+
+Файл на 25 секунд отдаётся с того же сайта, что и главная.
+MSG
+)"
+          git push origin HEAD:main
