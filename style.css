@@ -99,3 +99,11 @@ h2,h3 { color: #174c3b; }
   .portfolio-heading { padding-block: 2.5rem 1rem; }
   .project-photos { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+.hero figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #1c1814;
+}
