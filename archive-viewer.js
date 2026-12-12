@@ -35,7 +35,7 @@
     const thumb = link.querySelector("img");
     const description = thumb.alt;
     const url = evening ? link.dataset.evening : link.href;
-    if (imageLoad) imageLoad.onload = null;
+    if (imageLoad) imageLoad.onload = imageLoad.onerror = null;
     image.src = thumb.getAttribute("src");
     image.alt = description;
     imageLoad = new Image();
@@ -47,7 +47,7 @@
       }
     };
     imageLoad.src = url;
-    node("caption").textContent = evening ? description+" · художественная ретушь" : description;
+    node("caption").textContent = evening ? description+" · ИИ-ретушь, детали могут отличаться" : description;
     node("original").href = link.href;
     node("position").textContent = `${current+1} / ${photos.length}`;
     node("warm").hidden = link.dataset.archiveDocument === "true" || evening;
@@ -72,6 +72,20 @@
       node("close").focus();
     });
   });
+  let start;
+  image.style.touchAction = "pan-y pinch-zoom";
+  image.addEventListener("touchstart", event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  image.addEventListener("touchcancel", () => { start = null; });
+  image.addEventListener("touchend", event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(45, Math.abs(dy)*1.5)) show(current + (dx < 0 ? 1 : -1));
+  }, {passive:true});
   node("back").addEventListener("click",() => show(current-1));
   node("next").addEventListener("click",() => show(current+1));
   node("warm").addEventListener("click",() => {
