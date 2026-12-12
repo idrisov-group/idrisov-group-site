@@ -161,3 +161,10 @@ h2,h3 { color: #174c3b; }
 .archive-viewer.is-warm img {
   filter: sepia(.13) saturate(1.07) contrast(1.035) brightness(1.025);
 }
+
+/* The covers have an identical native canvas. Keep originals in the viewer. */
+.album-cover.facade {display:block;width:100%;height:auto;aspect-ratio:4/3;padding:0;object-fit:cover;object-position:center}
+.album-grid:has(.facade){align-items:stretch}
+.album:has(.facade){position:relative}
+.album:has(.facade) h3 a::after{content:"";position:absolute;inset:0}
+.album:has(.facade) :is(.text-link,.album-layout-link,details){position:relative}
