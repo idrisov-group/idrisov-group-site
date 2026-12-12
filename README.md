@@ -86,3 +86,7 @@
 ### 12.12.2026 · Переходы на sk-moydom.ru
 
 Добавлены контекстные ссылки в новой вкладке. Для аналитики используем utm_source=idrisov_group, utm_medium=referral, utm_campaign=pestovo. Места перехода (utm_content) — home_about, home_work, gallery_work, houses_catalog, houses_bani.
+
+### 12.12.2026 · Навигация
+
+Добавлена видимая ссылка «Главная» в шапке на всех страницах сайта. Первый пункт основного меню ведёт на index.html.
