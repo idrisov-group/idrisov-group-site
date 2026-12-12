@@ -82,3 +82,7 @@
 ## 12 декабря 2026 · Codex · Позиционирование на главной
 
 Готово. На первом экране index.html и в описании страницы обновлён текст о переходе от «Мой Дом из Пестово» к Idrisov Group. Проверено расположение двух абзацев перед кнопкой выбора дома. [История главной](https://github.com/idrisov-group/idrisov-group-site/commits/main/index.html).
+
+### 12.12.2026 · Переходы на sk-moydom.ru
+
+Добавлены контекстные ссылки в новой вкладке. Для аналитики используем utm_source=idrisov_group, utm_medium=referral, utm_campaign=pestovo. Места перехода (utm_content) — home_about, home_work, gallery_work, houses_catalog, houses_bani.
