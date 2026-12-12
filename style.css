@@ -128,3 +128,36 @@ h2,h3 { color: #174c3b; }
   font-weight: 700;
   text-underline-offset: .21em;
 }
+
+.archive-viewer {
+  width: min(1100px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid #d9c8b3;
+  border-radius: 12px;
+  background: #222d28;
+  color: #fdf8ed;
+}
+.archive-viewer::backdrop {background:#171d19df}
+.viewer-actions {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.viewer-actions button {min-height:40px;padding:6px 11px;border:1px solid #bfb9a6;border-radius:6px;background:#344b41;color:inherit;cursor:pointer}
+.viewer-actions button[aria-pressed=true] {background:#f0ceb3;color:#3a2a23}
+.viewer-actions button[hidden] {display:none}
+.archive-viewer figure {margin:12px 0 5px;text-align:center}
+.archive-viewer img {display:block;width:100%;height:min(66dvh,720px);object-fit:contain}
+.archive-viewer.is-warm img {filter:sepia(.14) saturate(1.05) contrast(1.035) brightness(1.02)}
+.archive-viewer figcaption {font-size:.86rem;padding-top:7px}
+.archive-viewer a {display:block;color:#f5deaf;text-align:center;min-height:32px}
+.archive-study {margin:14px 0 20px;padding:12px 16px;border:1px solid #d9c8b3}
+.archive-study summary {cursor:pointer;font-weight:650}
+.archive-study figure {margin:12px 0 0}
+.archive-study img {display:block;width:100%;height:auto;max-width:960px}
+.archive-study figcaption {font-size:.86rem;margin-top:7px}
+
+/* The warm grade affects presentation only. Drawings and downloads keep source colors. */
+.project-photos a:not([data-archive-document="true"]) img,
+.album-cover[srcset],
+.archive-viewer.is-warm img {
+  filter: sepia(.13) saturate(1.07) contrast(1.035) brightness(1.025);
+}
