@@ -107,3 +107,24 @@ h2,h3 { color: #174c3b; }
   aspect-ratio: 16 / 9;
   background: #1c1814;
 }
+
+/* The archive preserves the full width and height of each facade photograph. */
+.album-cover {
+  object-fit: contain;
+  object-position: center;
+  box-sizing: border-box;
+  padding: clamp(.35rem, 1vw, .85rem);
+  background: #ece3d6;
+}
+.project-photos img {
+  object-fit: contain;
+  object-position: center;
+  background: #f3ece1;
+}
+.album-layout-link {
+  display: inline-block;
+  margin: .65rem 0 0 .8rem;
+  color: #2a5044;
+  font-weight: 700;
+  text-underline-offset: .21em;
+}
