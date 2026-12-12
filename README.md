@@ -78,3 +78,7 @@
 ## 12 декабря 2026 · Codex · Марфино, галерея и бани
 
 Готово. В index.html обновлён текст о расширении компании. В contacts.html и marfino.html главным офисом указано Марфино. Дом 12А в Кудрово сверили по sk-moydom.ru/contacts/ и expodom-kudrovo.ru/kompanii. Другой петербургский адрес на сайте компании не найден. В gallery.html выбраны 14 оригинальных кадров. На houses.html#bani и в галерее добавлены два объекта. Фасад bath-marfino.png и план bath-plan.jpg взяты из https://sk-moydom.ru/projects/banya-iz-kleenogo-brusa-v-marfino/. Оформление в style.css. Проверены ссылки на файлы, переход из карточки бань в Chrome и адреса. [История изменений](https://github.com/idrisov-group/idrisov-group-site/commits/main/contacts.html).
+
+## 12 декабря 2026 · Codex · Позиционирование на главной
+
+Готово. На первом экране index.html и в описании страницы обновлён текст о переходе от «Мой Дом из Пестово» к Idrisov Group. Проверено расположение двух абзацев перед кнопкой выбора дома. [История главной](https://github.com/idrisov-group/idrisov-group-site/commits/main/index.html).
