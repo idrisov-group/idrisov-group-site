@@ -185,3 +185,33 @@ h2,h3 { color: #174c3b; }
 .album .print.shot-08 img{transform:translateX(2%)}
 .album .print.shot-15 img{filter:brightness(1.16)}
 @media(max-width:760px){.offices .central{grid-column:1/-1}#bani .album-grid{grid-template-columns:1fr}}
+
+/* Идрисов Групп — знак из фирменного PDF, название и семейный рисунок */
+.top .brand { gap: clamp(8px, .8vw, 14px); flex: none; }
+.top .brand::before {
+  content: "";
+  width: clamp(56px, 5.3vw, 88px);
+  aspect-ratio: 120 / 62.5;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22434%200%20120%2062.5%22%3E%3Cpath%20fill%3D%22%23ffe6ae%22%20transform%3D%22translate%28539.124%200.000%29%20scale%281%20-1%29%22%20d%3D%22M0%200L-45.736%200C-52.605%20-12.875%20-59.439%20-25.77%20-66.274%20-38.664L-54.046%20-38.664C-49.961%20-30.868%20-45.835%20-23.095%20-41.752%20-15.298C-41.396%20-14.618%20-40.976%20-14.374%20-40.179%20-14.375C-28.642%20-14.403%20-21.443%20-14.394%20-9.909%20-14.394L-8.584%20-14.394C-17.133%20-30.468%20-25.618%20-46.42%20-34.12%20-62.405L-10.21%20-62.405C-2.753%20-48.347%204.706%20-34.29%2012.167%20-20.233C18.073%20-9.104%2012.599%200%200%200Z%22/%3E%3Cpath%20fill%3D%22%23ffe6ae%22%20transform%3D%22translate%28502.049%2025.964%29%20scale%281%20-1%29%22%20d%3D%22M0%200C-4.009%20-7.586%20-8.055%20-15.15%20-12.072%20-22.732C-12.525%20-23.587%20-13.029%20-23.43%20-14.713%20-23.434L-42.312%20-23.397C-43.632%20-23.682%20-43.918%20-23.594%20-45.132%20-23.532C-36.357%20-6.982%20-27.634%209.469%20-18.888%2025.963L-42.779%2025.963C-50.269%2011.871%20-57.76%20-2.221%20-65.251%20-16.313C-70.091%20-25.419%20-63.496%20-36.402%20-53.184%20-36.409L-7.13%20-36.442C-0.7%20-24.286%205.756%20-12.145%2012.205%200Z%22/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.top .brand .mark {
+  order: 1;
+  width: clamp(110px, 11vw, 168px);
+  height: clamp(38px, 3.9vw, 60px);
+  border-left: 1px solid #f5d78ab3;
+  padding-left: clamp(8px, .8vw, 14px);
+  background-origin: content-box;
+}
+@media (min-width: 851px) and (max-width: 1120px) {
+  .top.wrap { flex-wrap: wrap; gap: .85rem; padding-block: 1rem; }
+  .top nav { order: 3; width: 100%; }
+}
+@media (max-width: 540px) {
+  .top.wrap { justify-content: center; gap: .7rem; }
+  .top .brand { gap: 2.2vw; }
+  .top .brand::before { width: min(15vw, 66px); }
+  .top .brand .wordmark { font-size: min(5.6vw, 26px); }
+  .top .brand .mark { width: min(34vw, 145px); height: min(11vw, 48px); padding-left: 2.2vw; }
+  .top .top-call { width: 100%; text-align: center; font-size: .93rem; }
+  .top nav { justify-content: center; }
+}
