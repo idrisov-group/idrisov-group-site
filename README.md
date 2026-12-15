@@ -120,3 +120,7 @@
 - Проверка: новая оболочка zsh находит `node`, `npm` и `codex`. `codex login status` показывает вход через ChatGPT. `codex doctor` из этого каталога завершился без отказов и увидел проект idrisov-group-site. Есть необязательное предупреждение о переменных MCP; серверы не отключались.
 - Ссылка: [журнал README](https://github.com/idrisov-group/idrisov-group-site/commits/main/README.md).
 - Следующий шаг: ChatGPT/Codex читает эту запись в `origin/main` и запускает `codex` в `/Users/artem/Developer/idrisov-group-site`, работая в `agents/codex`.
+
+### 2026-12-15 · Codex · Темы оформления сайта
+
+В шапке всех 32 страниц есть выбор классической, тёмной бронзовой и бело-синей темы. Тема хранится в браузере. Для новых тем подготовлены отдельные логотипы WebP с названием и доменом. Скрипт расположен в `theme.js`, стили — в `themes.css`.
