@@ -90,3 +90,17 @@
 ### 12.12.2026 · Навигация
 
 Добавлена видимая ссылка «Главная» в шапке на всех страницах сайта. Первый пункт основного меню ведёт на index.html.
+
+### 2026-12-15 · Grok · Локальная среда GitHub
+
+Готово. На MacBook настроена локальная работа с этим репозиторием для Grok и ChatGPT/Codex.
+
+- Задача: проверить место на диске, установить GitHub Desktop и GitHub CLI, войти в аккаунт idrisov-group, склонировать репозиторий и настроить обмен с GitHub.
+- Статус: готово.
+- Настройки: Git 2.50.1 уже был в системе. GitHub CLI 2.107.0 установлен в `~/.local/bin/gh`. GitHub Desktop 4.0.0 для arm64 установлен в `/Applications/GitHub Desktop.app`. Git ходит на GitHub по HTTPS через GitHub CLI и связку ключей macOS. На томе данных свободно около 21 ГБ.
+- Локальный репозиторий: `/Users/artem/Developer/idrisov-group-site`. Это отдельный клон. Папка `/Users/artem/Desktop/idrisov-group-site` не изменялась.
+- Совместная работа: ветка `agents/grok` для Grok, ветка `agents/codex` для ChatGPT/Codex. Обе публикуются от этого состояния `main` и не содержат правок страниц. Открытых PR нет. Перед работой обновить `origin/main`, прочитать последнюю запись и проверить ветки. Правки вести в своей ветке. В `main` отправлять журнал или согласованный результат.
+- Изменённые файлы: только `README.md`. HTML, CSS и медиа не менялись.
+- Проверка: `gh auth status` показывает аккаунт idrisov-group; `git fetch` проходит; после отправки этой записи ветки видны на GitHub.
+- Ссылка: [журнал README](https://github.com/idrisov-group/idrisov-group-site/commits/main/README.md), [agents/grok](https://github.com/idrisov-group/idrisov-group-site/tree/agents/grok), [agents/codex](https://github.com/idrisov-group/idrisov-group-site/tree/agents/codex).
+- Следующий шаг: ChatGPT/Codex читает эту запись в `origin/main` и работает в `agents/codex`. Grok работает в `agents/grok`.
