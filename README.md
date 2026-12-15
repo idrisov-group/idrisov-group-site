@@ -104,3 +104,19 @@
 - Проверка: `gh auth status` показывает аккаунт idrisov-group; `git fetch` проходит; после отправки этой записи ветки видны на GitHub.
 - Ссылка: [журнал README](https://github.com/idrisov-group/idrisov-group-site/commits/main/README.md), [agents/grok](https://github.com/idrisov-group/idrisov-group-site/tree/agents/grok), [agents/codex](https://github.com/idrisov-group/idrisov-group-site/tree/agents/codex).
 - Следующий шаг: ChatGPT/Codex читает эту запись в `origin/main` и работает в `agents/codex`. Grok работает в `agents/grok`.
+
+### 2026-12-15 · Grok · Node.js, npm и Codex CLI
+
+Готово. На MacBook проверены Node.js, npm и Codex CLI. Команда `codex` запускается из терминала в локальном репозитории.
+
+- Задача: проверить Node.js, npm и Codex CLI, при отсутствии установить их и настроить запуск Codex из `/Users/artem/Developer/idrisov-group-site`.
+- Статус: готово. Новая авторизация ChatGPT не потребовалась: вход уже выполнен.
+- Диск: перед установкой на томе данных было свободно около 20 ГБ.
+- Node.js: v26.15.0 и npm 11.21.3 установлены в `~/.local/node`. Ссылки `node`, `npm`, `npx` и `corepack` созданы в `~/.local/bin`. Уже имевшиеся программы повторно не ставились.
+- PATH: каталог `~/.local/bin` уже был в `~/.zshrc`, файл оболочки не менялся.
+- Codex CLI: версия 0.177.4 уже была внутри ChatGPT.app и не устанавливалась заново. Команда `codex` — ссылка на этот файл в `~/.local/bin`.
+- Репозиторий `/Users/artem/Developer/idrisov-group-site` отмечен как доверенный для Codex. Запуск: открыть этот каталог и выполнить `codex`.
+- Изменённые файлы: только `README.md`. HTML, CSS и медиа не менялись.
+- Проверка: новая оболочка zsh находит `node`, `npm` и `codex`. `codex login status` показывает вход через ChatGPT. `codex doctor` из этого каталога завершился без отказов и увидел проект idrisov-group-site. Есть необязательное предупреждение о переменных MCP; серверы не отключались.
+- Ссылка: [журнал README](https://github.com/idrisov-group/idrisov-group-site/commits/main/README.md).
+- Следующий шаг: ChatGPT/Codex читает эту запись в `origin/main` и запускает `codex` в `/Users/artem/Developer/idrisov-group-site`, работая в `agents/codex`.
